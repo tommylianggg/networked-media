@@ -172,7 +172,6 @@ body::after {
     color: rgb(243, 227, 176);
 }
 
-/* the right side: machine list, then the buttons under it */
 #right {
     display: flex;
     flex-direction: column;
