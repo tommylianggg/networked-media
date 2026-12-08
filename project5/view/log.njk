@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>System Log</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <main class="log-page">
+            <h1>Top Secret - Log</h1>
+            <p class="sub">Machines record it.</p>
+            <ol id="log">
+                {% for e in entries %}
+                    <li class="{{ e.type }}">
+                        <span class="when">{{ e.when }}</span>
+                        <span class="type">{{ e.type }}</span>
+                        <span>{{ e.text }}</span>
+                    </li>
+                {% endfor %}
+            </ol>
+            <a href="/temple">return to the temple</a>
+        </main>
+    </body>
+</html>

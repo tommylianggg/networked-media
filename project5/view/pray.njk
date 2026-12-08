@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Pray</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <main class="pray-page">
+            {% if prayed %}
+                <h1>The gods have already answered you.</h1>
+                <p>You may only pray once.</p>
+                <a href="/temple">return to the temple</a>
+            {% else %}
+                <h1>Choose one machine to keep alive.</h1>
+                <p>You may only pray once.</p>
+
+                <form action="/pray" method="POST">
+                    {% for m in machines %}
+                        <button type="submit" name="machine" value="{{ m.id }}">
+                            <pre>_____________
+(@)_________(@)
+\___________/
+|_______|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+|_______|
+/_________\
+|___________|</pre>
+                            <span>{{ m.num }}</span>
+                            <span>{{ m.id }}</span>
+                        </button>
+                    {% endfor %}
+                </form>
+            {% endif %}
+        </main>
+    </body>
+</html>

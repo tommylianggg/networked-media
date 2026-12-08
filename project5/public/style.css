@@ -1,0 +1,204 @@
+#countdown {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11vw;
+    color: rgba(150, 27, 27, 0.2);
+    z-index: 0;
+    pointer-events: none;
+}
+
+body {
+    margin: 0;
+    background: rgb(22, 23, 37);
+    color: rgb(196, 216, 255);
+    font-family: "IBM Plex Mono", monospace;
+    overflow: hidden;
+}
+main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5vw;
+}
+#left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#hud {
+    color: rgb(146, 146, 105);
+    font-size: 13px;
+}
+#temple {
+    font-size: min(1.5vw, 2.6vh);
+    line-height: 1.12;
+    margin: 12px 0;
+}
+a {
+    color: rgb(71, 71, 56);
+    font-size: 13px;
+}
+.glitch-red {
+    color: rgb(255, 46, 77);
+}
+.glitch-cyan {
+    color: rgb(46, 230, 214);
+}
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.2) 2px,
+        rgba(0, 0, 0, 0.2) 3px
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+#machines {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9vw;
+}
+#machines li {
+    display: grid;
+    grid-template-columns: 3em 7em 6em auto 3em;
+    gap: 12px;
+    line-height: 1.8;
+}
+#machines .offline {
+    opacity: 0.35;
+}
+#machines .offline span:nth-child(4) {
+    color: red;
+}
+
+#error {
+    color: red;
+    font-size: 13px;
+}
+
+.pray-page, .oracle-page {
+    flex-direction: column;
+    text-align: center;
+    gap: 0;
+}
+.pray-page h1, .oracle-page h1 {
+    font-family: "Cinzel", serif;
+    font-weight: 400;
+}
+.pray-page form {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+}
+.pray-page button {
+    background: none;
+    border: 0px;
+    font-family: inherit;
+    color: rgb(233, 228, 216);
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.pray-page button pre {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.1;
+    color: rgb(233, 228, 216);
+}
+.log-page {
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(860px, 90vw);
+    margin: 0 auto;
+}
+.log-page h1 {
+    font-family: "Cinzel", serif;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+.log-page .sub {
+    color: rgb(146, 146, 105);
+    font-size: 13px;
+    margin-top: 0;
+}
+#log {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    font-size: 13px;
+}
+#log li {
+    display: grid;
+    grid-template-columns: 14em 6em auto;
+    gap: 16px;
+    padding: 4px 0;
+}
+#log .when {
+    color: rgba(182, 206, 255, 0.4);
+}
+#log .shutdown {
+    color: rgb(255, 46, 77);
+}
+#log .prayer {
+    color: rgb(243, 227, 176);
+}
+#log .birth {
+    color: rgb(46, 230, 214);
+}
+.pray-page button:hover pre, .pray-page button:hover span {
+    color: rgb(243, 227, 176);
+}
+
+/* the right side: machine list, then the buttons under it */
+#right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+}
+
+#actions {
+    display: flex;
+    gap: 16px;
+}
+
+.action {
+    font-family: "Cinzel", serif;
+    font-size: 18px;
+    color: rgb(196, 216, 255);
+    padding: 10px 28px;
+}
+.action:hover {
+    background: rgb(196, 216, 255);
+    color: rgb(22, 23, 37);
+}
+.pray {
+    color: rgb(243, 227, 176);
+}
+.pray:hover {
+    background: rgb(243, 227, 176);
+    color: rgb(22, 23, 37);
+}
